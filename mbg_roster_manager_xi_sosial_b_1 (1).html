@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBG Roster • XI Sosial B-1 SMAN 1 Purbalingga</title>
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MBG XI B-1">
+    <meta name="description" content="Aplikasi pengacak dan pengelola jadwal piket Makan Bergizi Gratis (MBG) kelas XI Sosial B-1 SMA Negeri 1 Purbalingga.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-size='44' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EMBG%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-size='64' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EMBG%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 35%, #ecfdf5 70%, #fffbeb 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .gradient-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px -6px rgba(139, 92, 246, 0.45);
+        }
+        .gradient-btn:active {
+            transform: translateY(0px) scale(0.98);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Confirm Modal (No native confirm/alert) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Konfirmasi</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+            <div class="flex gap-3 justify-end">
+                <button id="confirm-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                <button id="confirm-ok" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 shadow-lg shadow-rose-200 transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poster Preview Modal -->
+    <div id="poster-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h3 id="preview-modal-title" class="text-base font-extrabold text-slate-900">Preview Poster MBG</h3>
+                    <p class="text-[11px] font-medium text-slate-500">Resolusi 1080 × 1350 px (Siap Story / Grup WA)</p>
+                </div>
+                <button onclick="closePosterPreview()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Tutup preview">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto bg-slate-100/80 p-4 flex items-center justify-center">
+                <img id="poster-preview-img" src="" alt="Preview Poster MBG" class="w-full h-auto max-w-sm rounded-2xl shadow-lg border border-white">
+            </div>
+            <div class="px-5 py-4 border-t border-slate-100 flex items-center justify-end gap-2.5 shrink-0 bg-white">
+                <button onclick="closePosterPreview()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Tutup</button>
+                <button id="preview-download-btn" class="gradient-btn text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download PNG</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="glass-card rounded-[2rem] w-full max-w-md p-7 sm:p-9 relative overflow-hidden fade-in">
+            <!-- Decorative blobs -->
+            <div class="absolute -top-16 -right-16 w-40 h-40 bg-gradient-to-br from-indigo-300/40 to-pink-300/40 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-gradient-to-tr from-emerald-300/40 to-sky-300/40 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold mb-5">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>SMAN 1 PURBALINGGA</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Piket MBG<br>
+                    <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">XI Sosial B-1</span>
+                </h1>
+                <p class="text-sm text-slate-500 mt-2 mb-7">
+                    Masuk sebagai Ketua Kelas untuk mengelola & mengacak jadwal piket Makan Bergizi Gratis.
+                </p>
+
+                <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input id="login-username" type="text" required placeholder="Masukkan username..."
+                                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input id="login-password" type="password" required placeholder="Masukkan password..."
+                                class="w-full pl-11 pr-11 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-indigo-600 transition" aria-label="Tampilkan password">
+                                <i id="eye-icon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold px-3.5 py-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Username atau password salah!</span>
+                    </div>
+
+                    <button type="submit" class="w-full gradient-btn text-white font-bold text-sm py-3.5 rounded-2xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 mt-2">
+                        <span>Masuk ke Dashboard</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-slate-400 text-center mt-6 font-medium">
+                    Data tersimpan aman & persisten di browser ini.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+        <!-- Sticky Top Header -->
+        <header class="glass-nav sticky top-0 z-40">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+                        <i class="fa-solid fa-bowl-food text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 id="header-class-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate leading-tight">XI SOSIAL B-1</h1>
+                        <p id="header-school-label" class="text-[11px] font-semibold text-indigo-600 truncate">SMAN 1 PURBALINGGA • MBG</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Rozak (Admin)</span>
+                    </div>
+                    <button onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-100 text-xs font-bold flex items-center gap-1.5 transition" title="Keluar">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-2xl border-b-2 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Jadwal Mingguan</span>
+                </button>
+                <button onclick="switchTab('master')" id="tab-btn-master" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-2xl border-b-2 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>Edit Master Piket</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tab-btn-settings" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-2xl border-b-2 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Pengaturan</span>
+                </button>
+                <button onclick="switchTab('pwa')" id="tab-btn-pwa" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-2xl border-b-2 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Setup PWA (GitHub)</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+            <!-- ========== TAB 1: JADWAL MINGGUAN ========== -->
+            <section id="tab-schedule" class="space-y-6 fade-in">
+                <!-- Controls Banner -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>AUTO-RANDOMIZER MBG</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Generator Jadwal 1 Minggu</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Pilih tanggal hari <strong>Senin</strong> untuk membuat jadwal Senin–Jum'at otomatis. Petugas <strong>Buang Sampah</strong> wajib diambil dari tim <strong>Ambil</strong>.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 w-full lg:w-auto">
+                        <div class="flex-1 sm:flex-initial">
+                            <label for="week-start-date" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Tanggal Mulai (Senin)</label>
+                            <input type="date" id="week-start-date" onchange="updateScheduleDatesFromPicker()"
+                                class="w-full sm:w-48 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                        </div>
+                        <button onclick="generateWeeklySchedule()" class="gradient-btn text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 whitespace-nowrap h-[42px]">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Generate 1 Minggu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day Filter Pills (Mobile & Quick Jump) -->
+                <div id="day-quick-pills" class="flex gap-2 overflow-x-auto pb-1">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- 5 Separate Daily Schedule Cards -->
+                <div id="weekly-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+            <!-- ========== TAB 2: EDIT MASTER PIKET ========== -->
+            <section id="tab-master" class="hidden space-y-6 fade-in">
+                <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Edit Master Piket Harian</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tambah, ubah, atau hapus nama siswa untuk setiap hari. Perubahan langsung tersimpan otomatis.</p>
+                    </div>
+                    <button onclick="confirmResetMasterRoster()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-2 transition shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset Default Kelas</span>
+                    </button>
+                </div>
+
+                <div id="master-days-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+            <!-- ========== TAB 3: PENGATURAN ========== -->
+            <section id="tab-settings" class="hidden space-y-6 fade-in">
+                <div class="glass-card rounded-3xl p-5 sm:p-7 max-w-3xl">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">Pengaturan Aplikasi</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-6">Sesuaikan identitas kelas, jumlah petugas default, dan catatan footer WhatsApp.</p>
+
+                    <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Kelas</label>
+                                <input type="text" id="setting-class-name" required
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Label Sekolah</label>
+                                <input type="text" id="setting-school-label" required
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Jumlah Petugas AMBIL (Default)</label>
+                                <input type="number" id="setting-ambil-count" min="1" max="10" required
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                                <p class="text-[11px] text-slate-400 mt-1">Sisanya otomatis menjadi petugas KEMBALI.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Jumlah BUANG SAMPAH (Default)</label>
+                                <input type="number" id="setting-sampah-count" min="1" max="5" required
+                                    class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition">
+                                <p class="text-[11px] text-slate-400 mt-1">Wajib diambil dari kelompok AMBIL.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Footer NOTE WhatsApp</label>
+                            <textarea id="setting-wa-note" rows="5" required
+                                class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-medium leading-relaxed focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition"></textarea>
+                            <p class="text-[11px] text-slate-400 mt-1">Teks ini akan selalu dilampirkan di bagian bawah pesan WhatsApp.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button type="submit" class="gradient-btn text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-lg shadow-indigo-200 flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Pengaturan</span>
+                            </button>
+                            <button type="button" onclick="resetSettingsDefault()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                                Kembalikan Default
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========== TAB 4: SETUP PWA (GITHUB PAGES) ========== -->
+            <section id="tab-pwa" class="hidden space-y-6 fade-in">
+                <div class="glass-card rounded-3xl p-5 sm:p-7 max-w-4xl">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold mb-2">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                <span>PROGRESSIVE WEB APP</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Setup PWA (GitHub Pages)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Pasang aplikasi ini di HP/Laptop lewat Chrome agar bisa dibuka layaknya aplikasi native & mendukung mode offline.</p>
+                        </div>
+                        <button id="pwa-install-btn" onclick="triggerPwaInstall()"
+                            class="gradient-btn text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-download"></i>
+                            <span id="pwa-install-label">Install Aplikasi</span>
+                        </button>
+                    </div>
+
+                    <!-- Status Banner -->
+                    <div id="pwa-status-banner" class="rounded-2xl bg-sky-50 border border-sky-200 px-4 py-3 mb-6 flex items-center gap-3 text-xs font-semibold text-sky-800">
+                        <i class="fa-solid fa-circle-info text-sky-500 text-base shrink-0"></i>
+                        <span id="pwa-status-text">Manifest dinamis sudah aktif. Untuk fitur install penuh di Chrome & offline caching, upload file <code>manifest.json</code> dan <code>sw.js</code> bersama <code>index.html</code> ke GitHub Pages.</span>
+                    </div>
+
+                    <!-- Download Buttons Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                        <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 text-slate-900 font-extrabold text-sm">
+                                    <i class="fa-solid fa-file-code text-indigo-500"></i>
+                                    <span>manifest.json</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">Konfigurasi nama aplikasi, warna tema, mode standalone, dan ikon SVG untuk Chrome/Android/iOS.</p>
+                            </div>
+                            <button onclick="downloadManifestFile()" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download manifest.json</span>
+                            </button>
+                        </div>
+
+                        <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 text-slate-900 font-extrabold text-sm">
+                                    <i class="fa-solid fa-gears text-emerald-500"></i>
+                                    <span>sw.js</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">Service Worker siap pakai untuk caching offline agar aplikasi tetap bisa dibuka tanpa internet.</p>
+                            </div>
+                            <button onclick="downloadServiceWorkerFile()" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download sw.js</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3-Step Guide -->
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+                        <h3 class="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-brands fa-github text-base"></i>
+                            <span>Panduan 3 Langkah Upload ke GitHub Pages</span>
+                        </h3>
+                        <ol class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Buat repository baru di GitHub (contoh: <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-xs">mbg-xi-sosial-b1</code>), lalu upload 3 file: <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-xs">index.html</code> (ubah nama file HTML ini), <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-xs">manifest.json</code>, dan <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-xs">sw.js</code>.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Buka tab <strong>Settings → Pages</strong> di repository GitHub Anda. Pada bagian <em>Branch</em>, pilih <strong>main</strong> dan folder <strong>/ (root)</strong>, lalu klik <strong>Save</strong>.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Tunggu 1–2 menit hingga link GitHub Pages aktif, buka link tersebut di <strong>Google Chrome</strong>, lalu klik tombol <strong>Install Aplikasi</strong> (atau menu Chrome <strong>⋮ → Install app / Add to Home screen</strong>).</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-6 text-center text-xs text-slate-500 font-medium">
+            Dibuat khusus untuk <span class="font-bold text-slate-700">XI Sosial B-1 SMA Negeri 1 Purbalingga</span> • MBG Duty Manager
+        </footer>
+    </div>
+
+    <script>
+        // ==================== CONSTANTS & DEFAULT DATA ====================
+        const AUTH_CREDENTIALS = {
+            username: 'Muhammad Rozak Saputra',
+            password: 'Rozaksaputr@'
+        };
+
+        const STORAGE_KEYS = {
+            AUTH: 'mbg_xi_sos_b1_auth',
+            MASTER: 'mbg_xi_sos_b1_master',
+            SCHEDULE: 'mbg_xi_sos_b1_schedule',
+            SETTINGS: 'mbg_xi_sos_b1_settings',
+            WEEK_START: 'mbg_xi_sos_b1_week_start'
+        };
+
+        const DAY_ORDER = ['Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at"];
+
+        const INDO_MONTHS = [
+            'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI',
+            'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
+        ];
+
+        const DEFAULT_MASTER_ROSTER = {
+            "Senin": ["Alika", "Rozak", "Nova", "Cicilia", "Kartika", "Ridho", "Nazneen"],
+            "Selasa": ["Fara", "Dana", "Sheliza", "Bintang", "Lovie", "Hizkia", "Naysa"],
+            "Rabu": ["Leandra", "Teungku", "Yuqi", "Rizki", "Hayyun", "Liora", "Dzaky"],
+            "Kamis": ["Abbas", "Shazya", "Gloria", "Tasya", "Syifa", "Kevas", "Najma", "Norin"],
+            "Jum'at": ["Hanum", "Fadillah", "Nadya", "Celta", "Asna", "Malika", "Verinka"]
+        };
+
+        const DEFAULT_WA_NOTE = `‼️*NOTE*\n1️⃣ Setelah mengambil MBG, wajib langsung dibagikan *_PER MEJA_*\n\n2️⃣ Petugas pembuang sampah, diwajibkan untuk *_MENARUH TRASHBAG KE DEPAN KELAS_*`;
+
+        const DEFAULT_SETTINGS = {
+            className: 'XI SOSIAL B-1',
+            schoolLabel: 'SMAN 1 PURBALINGGA',
+            ambilCount: 4,
+            sampahCount: 1,
+            waNote: DEFAULT_WA_NOTE
+        };
+
+        // Visual theme palette for each day card & poster
+        const DAY_THEMES = {
+            "Senin":  { badge: 'bg-sky-100 text-sky-700', border: 'border-sky-200', accent: 'from-sky-500 to-cyan-500', c1: '#e0f2fe', c2: '#f0f9ff', c3: '#bae6fd', primary: '#0284c7', pill: '#0ea5e9' },
+            "Selasa": { badge: 'bg-violet-100 text-violet-700', border: 'border-violet-200', accent: 'from-violet-500 to-purple-500', c1: '#ede9fe', c2: '#faf5ff', c3: '#ddd6fe', primary: '#7c3aed', pill: '#8b5cf6' },
+            "Rabu":   { badge: 'bg-emerald-100 text-emerald-700', border: 'border-emerald-200', accent: 'from-emerald-500 to-teal-500', c1: '#d1fae5', c2: '#ecfdf5', c3: '#a7f3d0', primary: '#059669', pill: '#10b981' },
+            "Kamis":  { badge: 'bg-amber-100 text-amber-700', border: 'border-amber-200', accent: 'from-amber-500 to-orange-500', c1: '#fef3c7', c2: '#fffbeb', c3: '#fde68a', primary: '#d97706', pill: '#f59e0b' },
+            "Jum'at": { badge: 'bg-rose-100 text-rose-700', border: 'border-rose-200', accent: 'from-rose-500 to-pink-500', c1: '#ffe4e6', c2: '#fff1f2', c3: '#fecdd3', primary: '#e11d48', pill: '#f43f5e' }
+        };
+
+        // ==================== STATE MANAGEMENT ====================
+        let masterRoster = {};
+        let weeklySchedule = {};
+        let appSettings = {};
+        let activeTab = 'schedule';
+        let selectedDayFilter = 'ALL';
+
+        function loadState() {
+            try {
+                const savedMaster = localStorage.getItem(STORAGE_KEYS.MASTER);
+                masterRoster = savedMaster ? JSON.parse(savedMaster) : JSON.parse(JSON.stringify(DEFAULT_MASTER_ROSTER));
+
+                const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                appSettings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+
+                const savedSchedule = localStorage.getItem(STORAGE_KEYS.SCHEDULE);
+                weeklySchedule = savedSchedule ? JSON.parse(savedSchedule) : {};
+            } catch (e) {
+                console.error('Error loading state:', e);
+                masterRoster = JSON.parse(JSON.stringify(DEFAULT_MASTER_ROSTER));
+                appSettings = { ...DEFAULT_SETTINGS };
+                weeklySchedule = {};
+            }
+        }
+
+        function saveMaster() {
+            localStorage.setItem(STORAGE_KEYS.MASTER, JSON.stringify(masterRoster));
+        }
+
+        function saveSchedule() {
+            localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(weeklySchedule));
+        }
+
+        function saveSettingsToStorage() {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem(STORAGE_KEYS.AUTH) === 'true';
+            if (isLoggedIn) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                initApp();
+            } else {
+                document.getElementById('login-screen').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('hidden');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+
+            if (username === AUTH_CREDENTIALS.username && password === AUTH_CREDENTIALS.password) {
+                errorBox.classList.add('hidden');
+                localStorage.setItem(STORAGE_KEYS.AUTH, 'true');
+                showToast('Berhasil login! Selamat datang, Rozak 👋', 'success');
+                checkAuth();
+            } else {
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            showConfirm('Logout Aplikasi?', 'Apakah kamu yakin ingin keluar dari dashboard admin MBG?', () => {
+                localStorage.removeItem(STORAGE_KEYS.AUTH);
+                document.getElementById('login-password').value = '';
+                showToast('Berhasil logout.', 'info');
+                checkAuth();
+            });
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        // ==================== DATE HELPERS ====================
+        function getNextMondayDateString() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sun, 1 = Mon, ...
+            let diff = 1 - day;
+            if (day === 0) diff = 1;
+            else if (day > 5) diff = 8 - day; // Weekend -> next Monday
+            const monday = new Date(now);
+            monday.setDate(now.getDate() + diff);
+            return monday.toISOString().split('T')[0];
+        }
+
+        function formatIndoDate(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return '';
+            const dayNum = d.getDate();
+            const monthName = INDO_MONTHS[d.getMonth()];
+            const year = d.getFullYear();
+            return `${dayNum} ${monthName} ${year}`;
+        }
+
+        function getDayDateStr(mondayStr, dayIndex) {
+            const base = new Date(mondayStr + 'T00:00:00');
+            base.setDate(base.getDate() + dayIndex);
+            return base.toISOString().split('T')[0];
+        }
+
+        function getDayHeaderTitle(dayName, dateStr) {
+            const upperDay = dayName.replace("'", "").toUpperCase();
+            const formattedDate = formatIndoDate(dateStr);
+            return `JADWAL MBG ${upperDay}, ${formattedDate}`;
+        }
+
+        // ==================== RANDOMIZATION LOGIC ====================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateDayDuty(dayName, dateStr) {
+            const students = (masterRoster[dayName] || []).filter(s => s.trim() !== '');
+            const shuffled = shuffleArray(students);
+
+            const targetAmbil = Math.min(Math.max(1, parseInt(appSettings.ambilCount) || 4), shuffled.length);
+            const ambil = shuffled.slice(0, targetAmbil);
+            const kembali = shuffled.slice(targetAmbil);
+
+            // CRITICAL: Buang Sampah MUST be selected strictly from the AMBIL group
+            const targetSampah = Math.min(Math.max(1, parseInt(appSettings.sampahCount) || 1), ambil.length);
+            const sampahPool = shuffleArray(ambil);
+            const sampah = sampahPool.slice(0, targetSampah);
+
+            return {
+                day: dayName,
+                dateStr: dateStr,
+                ambil,
+                kembali,
+                sampah,
+                generatedAt: new Date().toISOString()
+            };
+        }
+
+        function generateWeeklySchedule() {
+            const dateInput = document.getElementById('week-start-date');
+            let mondayStr = dateInput.value || getNextMondayDateString();
+            dateInput.value = mondayStr;
+            localStorage.setItem(STORAGE_KEYS.WEEK_START, mondayStr);
+
+            DAY_ORDER.forEach((day, idx) => {
+                const dayDateStr = getDayDateStr(mondayStr, idx);
+                weeklySchedule[day] = generateDayDuty(day, dayDateStr);
+            });
+
+            saveSchedule();
+            renderScheduleCards();
+            showToast('Jadwal 1 minggu berhasil diacak! ✨', 'success');
+        }
+
+        function regenerateSingleDay(dayName) {
+            const dateInput = document.getElementById('week-start-date');
+            const mondayStr = dateInput.value || getNextMondayDateString();
+            const dayIdx = DAY_ORDER.indexOf(dayName);
+            const dayDateStr = getDayDateStr(mondayStr, dayIdx);
+
+            weeklySchedule[dayName] = generateDayDuty(dayName, dayDateStr);
+            saveSchedule();
+            renderScheduleCards();
+            showToast(`Jadwal hari ${dayName} berhasil diacak ulang! 🎲`, 'success');
+        }
+
+        function updateScheduleDatesFromPicker() {
+            const mondayStr = document.getElementById('week-start-date').value;
+            if (!mondayStr) return;
+            localStorage.setItem(STORAGE_KEYS.WEEK_START, mondayStr);
+
+            DAY_ORDER.forEach((day, idx) => {
+                const dayDateStr = getDayDateStr(mondayStr, idx);
+                if (weeklySchedule[day]) {
+                    weeklySchedule[day].dateStr = dayDateStr;
+                }
+            });
+            saveSchedule();
+            renderScheduleCards();
+        }
+
+        // ==================== WHATSAPP FORMATTER ====================
+        function buildWhatsAppText(entry) {
+            const title = getDayHeaderTitle(entry.day, entry.dateStr);
+            const classUpper = (appSettings.className || 'XI SOSIAL B-1').toUpperCase();
+
+            const ambilLines = entry.ambil.map(n => `- ${n}`).join('\n');
+            const kembaliLines = entry.kembali.length > 0 ? entry.kembali.map(n => `- ${n}`).join('\n') : '- (Tidak ada)';
+            const sampahLines = entry.sampah.map(n => `- ${n}`).join('\n');
+
+            return `${title}\n${classUpper}\nAMBIL\n${ambilLines}\nKEMBALI\n${kembaliLines}\nBUANG SAMPAH\n${sampahLines}\n\n${appSettings.waNote}`;
+        }
+
+        function copyWhatsAppText(dayName) {
+            const entry = weeklySchedule[dayName];
+            if (!entry) return;
+            const text = buildWhatsAppText(entry);
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Format WA hari ${dayName} disalin! 📋`, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function shareToWhatsApp(dayName) {
+            const entry = weeklySchedule[dayName];
+            if (!entry) return;
+            const text = buildWhatsAppText(entry);
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== CANVAS POSTER GENERATOR (1080 x 1350) ====================
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function wrapTextLines(ctx, text, maxWidth) {
+            const words = text.split(/\s+/);
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                const testLine = currentLine ? `${currentLine} ${word}` : word;
+                if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = testLine;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+            const paragraphs = text.split('\n');
+            let currentY = y;
+            for (const p of paragraphs) {
+                const trimmed = p.trim();
+                if (!trimmed) {
+                    currentY += lineHeight * 0.4;
+                    continue;
+                }
+                const lines = wrapTextLines(ctx, trimmed, maxWidth);
+                for (const line of lines) {
+                    ctx.fillText(line, x, currentY);
+                    currentY += lineHeight;
+                }
+            }
+            return currentY;
+        }
+
+        function buildPosterCanvas(dayName) {
+            const entry = weeklySchedule[dayName];
+            if (!entry) return null;
+
+            const theme = DAY_THEMES[dayName] || DAY_THEMES["Senin"];
+            const canvas = document.createElement('canvas');
+            const W = 1080;
+            const H = 1350;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // 1. Bright Modern Gen-Z Background
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#f0f9ff');
+            bgGrad.addColorStop(0.45, '#fdf4ff');
+            bgGrad.addColorStop(1, theme.c1);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft Decorative Blobs
+            ctx.save();
+            ctx.globalAlpha = 0.4;
+            ctx.fillStyle = theme.c3;
+            ctx.beginPath();
+            ctx.arc(960, 120, 220, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ddd6fe';
+            ctx.beginPath();
+            ctx.arc(100, 1220, 240, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            const marginX = 64;
+            const contentW = W - marginX * 2; // 952
+
+            // 2. HEADER CARD
+            const headerY = 56;
+            const headerH = 228;
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.07)';
+            ctx.shadowBlur = 28;
+            ctx.shadowOffsetY = 12;
+            ctx.fillStyle = '#ffffff';
+            roundRect(ctx, marginX, headerY, contentW, headerH, 36);
+            ctx.fill();
+            ctx.restore();
+
+            // Subtle top accent bar inside header
+            ctx.fillStyle = theme.pill;
+            roundRect(ctx, marginX + 360, headerY + 22, contentW - 720, 8, 4);
+            ctx.fill();
+
+            // Small Badge
+            const badgeText = `${appSettings.className.toUpperCase()}  •  ${appSettings.schoolLabel.toUpperCase()}`;
+            ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+            const badgeW = Math.min(contentW - 80, ctx.measureText(badgeText).width + 52);
+            ctx.fillStyle = theme.c1;
+            roundRect(ctx, (W - badgeW) / 2, headerY + 46, badgeW, 42, 21);
+            ctx.fill();
+            ctx.fillStyle = theme.primary;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(badgeText, W / 2, headerY + 67);
+
+            // Main Title
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 58px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('JADWAL PIKET MBG', W / 2, headerY + 130);
+
+            // Date Pill
+            const upperDay = entry.day.replace("'", "").toUpperCase();
+            const dateText = `${upperDay}, ${formatIndoDate(entry.dateStr)}`;
+            ctx.font = '800 26px "Plus Jakarta Sans", Arial, sans-serif';
+            const datePillW = ctx.measureText(dateText).width + 64;
+            ctx.fillStyle = theme.pill;
+            roundRect(ctx, (W - datePillW) / 2, headerY + 166, datePillW, 46, 23);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(dateText, W / 2, headerY + 189);
+
+            // Helper to draw clean white card with shadow
+            const drawSectionCard = (x, y, w, h, borderColor) => {
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.06)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 10;
+                ctx.fillStyle = '#ffffff';
+                roundRect(ctx, x, y, w, h, 30);
+                ctx.fill();
+                ctx.restore();
+                ctx.strokeStyle = borderColor;
+                ctx.lineWidth = 2.5;
+                roundRect(ctx, x, y, w, h, 30);
+                ctx.stroke();
+            };
+
+            // 3. CARD 1: AMBIL (Full Width, 2-column grid if > 2)
+            const card1Y = headerY + headerH + 26;
+            const ambilCount = entry.ambil.length;
+            const use2ColsAmbil = ambilCount > 2;
+            const ambilRows = use2ColsAmbil ? Math.ceil(ambilCount / 2) : Math.max(1, ambilCount);
+            const card1H = Math.max(210, 108 + ambilRows * 58 + 24);
+
+            drawSectionCard(marginX, card1Y, contentW, card1H, '#99f6e4');
+            ctx.textAlign = 'left';
+
+            // Badge AMBIL (Teal)
+            ctx.fillStyle = '#0d9488';
+            roundRect(ctx, marginX + 32, card1Y + 26, 178, 44, 22);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('AMBIL', marginX + 76, card1Y + 49);
+
+            ctx.fillStyle = '#0f766e';
+            ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(`${ambilCount} Petugas`, marginX + contentW - 36, card1Y + 49);
+
+            ctx.textAlign = 'left';
+            const innerPadX = marginX + 36;
+            const colGap = 24;
+            const colW = use2ColsAmbil ? (contentW - 72 - colGap) / 2 : (contentW - 72);
+
+            entry.ambil.forEach((name, idx) => {
+                const col = use2ColsAmbil ? idx % 2 : 0;
+                const row = use2ColsAmbil ? Math.floor(idx / 2) : idx;
+                const ix = innerPadX + col * (colW + colGap);
+                const iy = card1Y + 96 + row * 58;
+
+                // Item pill bg
+                ctx.fillStyle = '#f0fdfa';
+                roundRect(ctx, ix, iy, colW, 46, 14);
+                ctx.fill();
+
+                // Number circle
+                ctx.fillStyle = '#14b8a6';
+                ctx.beginPath();
+                ctx.arc(ix + 24, iy + 23, 13, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(idx + 1), ix + 24, iy + 23.5);
+
+                // Name text
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 25px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.fillText(name, ix + 50, iy + 24);
+            });
+
+            // 4. CARD 2: KEMBALI (Full Width, 2-column grid if > 2)
+            const card2Y = card1Y + card1H + 24;
+            const kembaliCount = entry.kembali.length;
+            const use2ColsKembali = kembaliCount > 2;
+            const kembaliRows = use2ColsKembali ? Math.ceil(kembaliCount / 2) : Math.max(1, kembaliCount);
+            const card2H = Math.max(195, 108 + kembaliRows * 58 + 24);
+
+            drawSectionCard(marginX, card2Y, contentW, card2H, '#fde68a');
+
+            // Badge KEMBALI (Amber/Orange)
+            ctx.fillStyle = '#f59e0b';
+            roundRect(ctx, marginX + 32, card2Y + 26, 200, 44, 22);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('KEMBALI', marginX + 132, card2Y + 49);
+
+            ctx.fillStyle = '#b45309';
+            ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(`${kembaliCount} Petugas`, marginX + contentW - 36, card2Y + 49);
+
+            ctx.textAlign = 'left';
+            if (kembaliCount === 0) {
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 24px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.fillText('(Tidak ada petugas kembali)', innerPadX, card2Y + 122);
+            } else {
+                const kColW = use2ColsKembali ? (contentW - 72 - colGap) / 2 : (contentW - 72);
+                entry.kembali.forEach((name, idx) => {
+                    const col = use2ColsKembali ? idx % 2 : 0;
+                    const row = use2ColsKembali ? Math.floor(idx / 2) : idx;
+                    const ix = innerPadX + col * (kColW + colGap);
+                    const iy = card2Y + 96 + row * 58;
+
+                    ctx.fillStyle = '#fffbeb';
+                    roundRect(ctx, ix, iy, kColW, 46, 14);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.beginPath();
+                    ctx.arc(ix + 24, iy + 23, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(String(idx + 1), ix + 24, iy + 23.5);
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '700 25px "Plus Jakarta Sans", Arial, sans-serif';
+                    ctx.fillText(name, ix + 50, iy + 24);
+                });
+            }
+
+            // 5. CARD 3: BUANG SAMPAH (Highlight Coral/Rose)
+            const card3Y = card2Y + card2H + 24;
+            const card3H = 148;
+            drawSectionCard(marginX, card3Y, contentW, card3H, '#fecdd3');
+
+            // Subtle pink fill inside Card 3
+            ctx.fillStyle = '#fff1f2';
+            roundRect(ctx, marginX + 10, card3Y + 10, contentW - 20, card3H - 20, 22);
+            ctx.fill();
+
+            // Badge BUANG SAMPAH
+            ctx.fillStyle = '#e11d48';
+            roundRect(ctx, marginX + 32, card3Y + 34, 240, 44, 22);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('BUANG SAMPAH', marginX + 152, card3Y + 57);
+
+            // Subtext
+            ctx.fillStyle = '#be123c';
+            ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('(Dari petugas ambil)', marginX + 38, card3Y + 106);
+
+            // Selected Name(s)
+            ctx.fillStyle = '#881337';
+            ctx.font = '800 38px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'right';
+            const sampahText = entry.sampah.join(', ');
+            ctx.fillText(sampahText, marginX + contentW - 40, card3Y + 76);
+
+            // 6. NOTE / PENGINGAT BOX (Auto-wrap guaranteed inside box)
+            const noteY = card3Y + card3H + 26;
+            const footerSpace = 68;
+            const noteH = Math.max(176, H - noteY - footerSpace);
+
+            ctx.fillStyle = '#eef2ff';
+            roundRect(ctx, marginX, noteY, contentW, noteH, 28);
+            ctx.fill();
+            ctx.strokeStyle = '#c7d2fe';
+            ctx.lineWidth = 2.5;
+            roundRect(ctx, marginX, noteY, contentW, noteH, 28);
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#4338ca';
+            ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('NOTE / PENGINGAT', marginX + 36, noteY + 42);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
+            const noteItems = [
+                '1. Setelah mengambil MBG, wajib langsung dibagikan PER MEJA.',
+                '2. Petugas pembuang sampah wajib menaruh TRASHBAG ke depan kelas.'
+            ];
+            let curNoteY = noteY + 86;
+            noteItems.forEach((item) => {
+                curNoteY = drawWrappedText(ctx, item, marginX + 36, curNoteY, contentW - 72, 32) + 8;
+            });
+
+            // 7. FOOTER
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#64748b';
+            ctx.font = '700 19px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(`Generated by MBG Roster Manager  •  ${appSettings.className}`, W / 2, H - 34);
+
+            return canvas;
+        }
+
+        function openPosterPreview(dayName) {
+            const canvas = buildPosterCanvas(dayName);
+            if (!canvas) return;
+            const dataUrl = canvas.toDataURL('image/png');
+            document.getElementById('poster-preview-img').src = dataUrl;
+            document.getElementById('preview-modal-title').textContent = `Preview Poster • ${dayName}`;
+            const dlBtn = document.getElementById('preview-download-btn');
+            dlBtn.onclick = () => downloadDayPoster(dayName);
+
+            const modal = document.getElementById('poster-preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePosterPreview() {
+            const modal = document.getElementById('poster-preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadDayPoster(dayName) {
+            const entry = weeklySchedule[dayName];
+            if (!entry) return;
+            const canvas = buildPosterCanvas(dayName);
+            if (!canvas) return;
+
+            const upperDay = entry.day.replace("'", "").toUpperCase();
+            try {
+                const dataUrl = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = `Jadwal_MBG_${upperDay}_${entry.dateStr}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast(`Poster hari ${dayName} berhasil diunduh! 🖼️`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal mengunduh gambar poster.', 'error');
+            }
+        }
+
+        // ==================== RENDERING: SCHEDULE TAB ====================
+        function renderDayQuickPills() {
+            const container = document.getElementById('day-quick-pills');
+            const options = [{ key: 'ALL', label: 'Semua Hari (5)' }, ...DAY_ORDER.map(d => ({ key: d, label: d }))];
+
+            container.innerHTML = options.map(opt => {
+                const active = selectedDayFilter === opt.key;
+                return `
+                    <button onclick="setDayFilter('${opt.key}')"
+                        class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition border ${
+                            active
+                                ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                                : 'bg-white/80 text-slate-600 border-slate-200 hover:bg-white hover:border-indigo-300'
+                        }">
+                        ${opt.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setDayFilter(key) {
+            selectedDayFilter = key;
+            renderDayQuickPills();
+            renderScheduleCards();
+        }
+
+        function renderScheduleCards() {
+            const grid = document.getElementById('weekly-cards-grid');
+            const daysToShow = selectedDayFilter === 'ALL' ? DAY_ORDER : [selectedDayFilter];
+
+            grid.innerHTML = daysToShow.map(day => {
+                const entry = weeklySchedule[day];
+                const theme = DAY_THEMES[day] || DAY_THEMES["Senin"];
+
+                if (!entry) {
+                    return `
+                        <div class="glass-card rounded-3xl p-6 flex flex-col items-center justify-center text-center min-h-[280px]">
+                            <p class="text-sm font-bold text-slate-400 mb-3">Jadwal hari ${day} belum dibuat</p>
+                            <button onclick="regenerateSingleDay('${day}')" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition">
+                                <i class="fa-solid fa-shuffle mr-1"></i> Generate ${day}
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const formattedDate = formatIndoDate(entry.dateStr);
+
+                return `
+                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col border border-white hover:shadow-xl transition duration-300 fade-in">
+                        <!-- Top Gradient Accent Strip -->
+                        <div class="h-2 w-full bg-gradient-to-r ${theme.accent}"></div>
+
+                        <div class="p-5 flex-1 flex flex-col">
+                            <!-- Card Header -->
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${theme.badge}">
+                                        ${day}
+                                    </span>
+                                    <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${formattedDate}</h3>
+                                </div>
+                                <button onclick="regenerateSingleDay('${day}')" title="Acak ulang hari ${day}"
+                                    class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                                </button>
+                            </div>
+
+                            <!-- Duty Lists -->
+                            <div class="space-y-3 flex-1">
+                                <!-- AMBIL -->
+                                <div class="rounded-2xl bg-blue-50/80 border border-blue-100 p-3.5">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
+                                            <i class="fa-solid fa-hand-holding-heart"></i> AMBIL
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-200/70 text-blue-800">${entry.ambil.length} org</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${entry.ambil.map(n => {
+                                            const isTrash = entry.sampah.includes(n);
+                                            return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isTrash ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-white text-slate-700 border border-blue-100'}">${n}${isTrash ? ' 🗑️' : ''}</span>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- KEMBALI -->
+                                <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+                                            <i class="fa-solid fa-rotate-left"></i> KEMBALI
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800">${entry.kembali.length} org</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${entry.kembali.length > 0
+                                            ? entry.kembali.map(n => `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-emerald-100">${n}</span>`).join('')
+                                            : `<span class="text-xs italic text-slate-400">Tidak ada</span>`
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- BUANG SAMPAH -->
+                                <div class="rounded-2xl bg-rose-50/90 border border-rose-100 p-3 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                                        <i class="fa-solid fa-trash-can"></i> SAMPAH
+                                    </span>
+                                    <span class="text-xs font-extrabold text-rose-800 text-right truncate">
+                                        ${entry.sampah.join(', ')}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="grid grid-cols-4 gap-1.5 mt-5 pt-4 border-t border-slate-100">
+                                <button onclick="copyWhatsAppText('${day}')"
+                                    class="py-2.5 px-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold flex flex-col items-center gap-1 transition">
+                                    <i class="fa-regular fa-copy text-sm"></i>
+                                    <span>Salin</span>
+                                </button>
+                                <button onclick="shareToWhatsApp('${day}')"
+                                    class="py-2.5 px-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-bold flex flex-col items-center gap-1 shadow-sm transition">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>Kirim</span>
+                                </button>
+                                <button onclick="openPosterPreview('${day}')"
+                                    class="py-2.5 px-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-700 text-[10px] font-bold flex flex-col items-center gap-1 transition">
+                                    <i class="fa-regular fa-eye text-sm"></i>
+                                    <span>Preview</span>
+                                </button>
+                                <button onclick="downloadDayPoster('${day}')"
+                                    class="py-2.5 px-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold flex flex-col items-center gap-1 shadow-sm transition">
+                                    <i class="fa-solid fa-download text-sm"></i>
+                                    <span>Unduh</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDERING: MASTER ROSTER EDITOR ====================
+        function renderMasterEditor() {
+            const grid = document.getElementById('master-days-grid');
+
+            grid.innerHTML = DAY_ORDER.map(day => {
+                const students = masterRoster[day] || [];
+                const theme = DAY_THEMES[day] || DAY_THEMES["Senin"];
+
+                return `
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="h-1.5 w-full bg-gradient-to-r ${theme.accent}"></div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-extrabold text-slate-900">${day}</h3>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${theme.badge}">${students.length} Siswa</span>
+                            </div>
+
+                            <ul class="space-y-2 mb-4 flex-1">
+                                ${students.map((name, idx) => `
+                                    <li class="flex items-center justify-between gap-2 bg-white/90 border border-slate-200 rounded-xl px-3 py-2">
+                                        <span class="text-sm font-semibold text-slate-800 truncate">${idx + 1}. ${name}</span>
+                                        <button onclick="removeStudentFromDay('${day}', ${idx})" class="text-slate-400 hover:text-rose-500 transition p-1" title="Hapus ${name}">
+                                            <i class="fa-solid fa-trash-can text-xs"></i>
+                                        </button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+
+                            <form onsubmit="addStudentToDay(event, '${day}')" class="flex gap-2 mt-auto pt-3 border-t border-slate-100">
+                                <input type="text" id="add-student-${day.replace("'", "")}" placeholder="Tambah nama..." required
+                                    class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500">
+                                <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addStudentToDay(e, day) {
+            e.preventDefault();
+            const inputId = `add-student-${day.replace("'", "")}`;
+            const input = document.getElementById(inputId);
+            const name = input.value.trim();
+            if (!name) return;
+
+            if (!masterRoster[day]) masterRoster[day] = [];
+            masterRoster[day].push(name);
+            saveMaster();
+            input.value = '';
+            renderMasterEditor();
+            showToast(`${name} ditambahkan ke hari ${day}.`, 'success');
+        }
+
+        function removeStudentFromDay(day, idx) {
+            const name = masterRoster[day][idx];
+            if (!name) return;
+            masterRoster[day].splice(idx, 1);
+            saveMaster();
+            renderMasterEditor();
+            showToast(`${name} dihapus dari hari ${day}.`, 'info');
+        }
+
+        function confirmResetMasterRoster() {
+            showConfirm(
+                'Reset Master Piket?',
+                'Seluruh perubahan nama siswa akan dikembalikan ke jadwal asli XI Sosial B-1. Lanjutkan?',
+                () => {
+                    masterRoster = JSON.parse(JSON.stringify(DEFAULT_MASTER_ROSTER));
+                    saveMaster();
+                    renderMasterEditor();
+                    showToast('Master piket dikembalikan ke default!', 'success');
+                }
+            );
+        }
+
+        // ==================== SETTINGS ====================
+        function populateSettingsForm() {
+            document.getElementById('setting-class-name').value = appSettings.className;
+            document.getElementById('setting-school-label').value = appSettings.schoolLabel;
+            document.getElementById('setting-ambil-count').value = appSettings.ambilCount;
+            document.getElementById('setting-sampah-count').value = appSettings.sampahCount;
+            document.getElementById('setting-wa-note').value = appSettings.waNote;
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            appSettings.className = document.getElementById('setting-class-name').value.trim();
+            appSettings.schoolLabel = document.getElementById('setting-school-label').value.trim();
+            appSettings.ambilCount = parseInt(document.getElementById('setting-ambil-count').value) || 4;
+            appSettings.sampahCount = parseInt(document.getElementById('setting-sampah-count').value) || 1;
+            appSettings.waNote = document.getElementById('setting-wa-note').value;
+
+            saveSettingsToStorage();
+            updateHeaderLabels();
+            showToast('Pengaturan berhasil disimpan! 💾', 'success');
+        }
+
+        function resetSettingsDefault() {
+            appSettings = { ...DEFAULT_SETTINGS };
+            saveSettingsToStorage();
+            populateSettingsForm();
+            updateHeaderLabels();
+            showToast('Pengaturan dikembalikan ke default.', 'info');
+        }
+
+        function updateHeaderLabels() {
+            document.getElementById('header-class-title').textContent = appSettings.className;
+            document.getElementById('header-school-label').textContent = `${appSettings.schoolLabel} • MBG`;
+        }
+
+        // ==================== NAVIGATION & UI HELPERS ====================
+        function switchTab(tab) {
+            activeTab = tab;
+            const tabs = ['schedule', 'master', 'settings', 'pwa'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (!section || !btn) return;
+                if (t === tab) {
+                    section.classList.remove('hidden');
+                    btn.classList.add('border-indigo-600', 'text-indigo-700', 'bg-indigo-50/70');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('border-indigo-600', 'text-indigo-700', 'bg-indigo-50/70');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                }
+            });
+
+            if (tab === 'master') renderMasterEditor();
+            if (tab === 'settings') populateSettingsForm();
+            if (tab === 'schedule') renderScheduleCards();
+        }
+
+        // ==================== PWA SUPPORT (GITHUB PAGES & CHROME INSTALL) ====================
+        let deferredInstallPrompt = null;
+
+        function getPwaManifestObject() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='256' y='305' font-size='165' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EMBG%3C/text%3E%3C/svg%3E";
+            return {
+                name: 'MBG Roster Manager XI Sosial B-1',
+                short_name: 'MBG XI B-1',
+                description: 'Pengacak dan pengelola jadwal piket Makan Bergizi Gratis (MBG) XI Sosial B-1 SMAN 1 Purbalingga.',
+                start_url: './index.html',
+                scope: './',
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#f0f9ff',
+                theme_color: '#6366f1',
+                icons: [
+                    { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+        }
+
+        function getServiceWorkerSource() {
+            return `const CACHE_NAME = 'mbg-xi-sosial-b1-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) =>
+      cached || fetch(event.request).then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match('./index.html'))
+    )
+  );
+});`;
+        }
+
+        function injectDynamicManifest() {
+            if (document.querySelector('link[rel="manifest"]')) return;
+            const manifestBlob = new Blob([JSON.stringify(getPwaManifestObject(), null, 2)], { type: 'application/json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestUrl;
+            document.head.appendChild(link);
+        }
+
+        function registerServiceWorkerIfHosted() {
+            if (!('serviceWorker' in navigator)) return;
+            if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+                navigator.serviceWorker.register('./sw.js').catch(() => {
+                    // Silent fail when running standalone before sw.js is uploaded
+                });
+            }
+        }
+
+        function downloadManifestFile() {
+            const content = JSON.stringify(getPwaManifestObject(), null, 2);
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'manifest.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File manifest.json berhasil diunduh! 📦', 'success');
+        }
+
+        function downloadServiceWorkerFile() {
+            const content = getServiceWorkerSource();
+            const blob = new Blob([content], { type: 'application/javascript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sw.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File sw.js berhasil diunduh! ⚙️', 'success');
+        }
+
+        async function triggerPwaInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    showToast('Aplikasi MBG berhasil di-install! 🎉', 'success');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+            showToast('Untuk install di Chrome: upload index.html, manifest.json & sw.js ke GitHub Pages lalu buka linknya di Chrome.', 'info');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const statusText = document.getElementById('pwa-status-text');
+            if (statusText) {
+                statusText.textContent = 'Aplikasi siap di-install! Klik tombol "Install Aplikasi" di kanan atas.';
+            }
+            const label = document.getElementById('pwa-install-label');
+            if (label) label.textContent = 'Install Sekarang';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('MBG Roster Manager telah terpasang di perangkat Anda! 🚀', 'success');
+        });
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-slate-900 text-white border-slate-800',
+                info: 'bg-indigo-600 text-white border-indigo-500',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                info: 'fa-circle-info text-indigo-200',
+                error: 'fa-circle-exclamation text-rose-200'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold fade-in ${colors[type] || colors.success}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        function showConfirm(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const okBtn = document.getElementById('confirm-ok');
+            const cancelBtn = document.getElementById('confirm-cancel');
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = close;
+            okBtn.onclick = () => {
+                close();
+                onConfirm();
+            };
+        }
+
+        // ==================== INIT APP ====================
+        function initApp() {
+            loadState();
+            updateHeaderLabels();
+
+            const savedWeekStart = localStorage.getItem(STORAGE_KEYS.WEEK_START) || getNextMondayDateString();
+            document.getElementById('week-start-date').value = savedWeekStart;
+
+            // If no schedule exists yet, generate an initial week automatically
+            if (Object.keys(weeklySchedule).length === 0) {
+                DAY_ORDER.forEach((day, idx) => {
+                    weeklySchedule[day] = generateDayDuty(day, getDayDateStr(savedWeekStart, idx));
+                });
+                saveSchedule();
+            }
+
+            renderDayQuickPills();
+            switchTab('schedule');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            injectDynamicManifest();
+            registerServiceWorkerIfHosted();
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
